@@ -631,7 +631,7 @@ button { cursor: pointer; }
   right: 18px;
   bottom: 74px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 7px;
   direction: rtl;
 }
@@ -806,7 +806,7 @@ button { cursor: pointer; }
   .master-stage { height: calc(100% - 170px); min-height: 390px; }
   .stage-copy { width: 180px; top: 12px; right: 12px; }
   .stage-copy h2 { font-size: 17px; }
-  .memory-shot { height: 82px; }
-  .memory-gallery { bottom: 82px; }
+  .memory-shot { height: 76px; }
+  .memory-gallery { bottom: 82px; gap: 4px; }
   .student-photo { height: min(360px, 48vh); }
 }
