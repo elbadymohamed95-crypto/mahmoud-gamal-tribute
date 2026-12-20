@@ -13,24 +13,7 @@
   <body>
     <div class="snow" id="snow" aria-hidden="true"></div>
 
-    <main class="screen lock-screen active" id="lockScreen">
-      <section class="lock-card">
-        <div class="lock-icon" aria-hidden="true">♥</div>
-        <p class="eyebrow">ذكرياتنا الخاصة</p>
-        <h1>أهلاً بك في عالمنا</h1>
-        <p class="lock-copy">هذه الذاكرة ليست لأي شخص… أدخل الكلمة السرية لتكمل الرحلة.</p>
-        <form id="lockForm">
-          <label for="password">كلمة السر</label>
-          <div class="password-row">
-            <input id="password" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" required />
-            <button type="submit" aria-label="فتح الموقع">دخول</button>
-          </div>
-          <p class="error" id="lockError" role="alert"></p>
-        </form>
-      </section>
-    </main>
-
-    <main class="screen memory-screen" id="memoryScreen">
+    <main class="screen memory-screen active" id="memoryScreen">
       <header class="topbar">
         <div class="brand">
           <span class="brand-heart">♥</span>
@@ -47,22 +30,7 @@
         <article class="tribute-card">
           <p class="eyebrow">رسالة من القلب</p>
           <h2>بجد يا مستر</h2>
-          <p>
-            حضرتك من الناس اللي الواحد بيكون فخور إنه اتعلم على إيديها <span aria-label="قلب">❤️</span><br />
-            مش مجرد مدرس بيشرح درس ويمشي، لكن حضرتك بتسيب أثر حلو في نفوسنا،
-            وبتخلينا نحب المادة ونستنى حصتك.
-            أسلوبك وذوقك وصبرك معانا بيخلونا نحترمك ونقدّرك أكتر كل يوم.
-          </p>
-          <p>
-            شكرًا على تعبك ومجهودك معانا، وعلى كل مرة حاولت تفهمنا فيها،
-            وعلى كل كلمة شجعتنا بيها.
-            ربنا يبارك في حضرتك ويديك الصحة وراحة البال،
-            ويفضل دايمًا ليك مكانة مميزة في قلوبنا.
-          </p>
-          <blockquote>
-            حضرتك مش بس مستر بنحضر عنده، حضرتك شخص بنحترمه وبنحبه
-            وبنتمنى نكون سبب في فخرك بينا. <span aria-label="قلب">❤️</span>
-          </blockquote>
+          <div class="typed-message" id="typedMessage" aria-live="polite"></div>
           <div class="tribute-actions">
             <button class="voice-button" id="voiceButton" type="button">
               <span aria-hidden="true">▶</span>
@@ -131,6 +99,7 @@
         <div class="student-photo" id="studentPhoto">
           <span>صورة الطالب</span>
         </div>
+        <div class="stars" aria-label="نجوم التقدير">★ ★ ★ ★ ★</div>
         <h2>محمد البادي</h2>
         <p>دفعة 2027</p>
         <button class="close-final" id="closeFinal" type="button">العودة للذكريات</button>

@@ -222,6 +222,30 @@ button { cursor: pointer; }
   line-height: 1.9;
 }
 
+.typed-message {
+  min-height: 235px;
+  margin: 0 auto 14px;
+  color: #563b38;
+  font-size: clamp(12px, 3vw, 14px);
+  line-height: 2;
+  white-space: pre-line;
+  text-align: right;
+}
+
+.typed-message.done::after {
+  content: "❤️";
+  margin-right: 5px;
+}
+
+.stars {
+  margin: 0 0 8px;
+  color: #f2cf72;
+  direction: ltr;
+  letter-spacing: 7px;
+  text-shadow: 0 3px 12px rgba(242,207,114,.35);
+  font-size: clamp(18px, 5vw, 25px);
+}
+
 .tribute-actions {
   display: grid;
   grid-template-columns: 1fr auto;

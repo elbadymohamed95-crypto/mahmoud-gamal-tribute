@@ -1,10 +1,3 @@
-const PASSWORD = "2027";
-
-const lockForm = document.getElementById("lockForm");
-const lockScreen = document.getElementById("lockScreen");
-const memoryScreen = document.getElementById("memoryScreen");
-const lockError = document.getElementById("lockError");
-const passwordInput = document.getElementById("password");
 const nextButton = document.getElementById("nextButton");
 const soundButton = document.getElementById("soundButton");
 const soundLabel = document.getElementById("soundLabel");
@@ -19,18 +12,35 @@ const voiceLabel = document.getElementById("voiceLabel");
 let audioContext = null;
 let ambientNodes = null;
 
-lockForm.addEventListener("submit", event => {
-  event.preventDefault();
+const typedMessage = document.getElementById("typedMessage");
+const tributeText =
+`حضرتك من الناس اللي الواحد بيكون فخور إنه اتعلم على إيديها ❤️
 
-  if (passwordInput.value === PASSWORD) {
-    lockError.textContent = "";
-    lockScreen.classList.remove("active");
-    memoryScreen.classList.add("active");
-  } else {
-    lockError.textContent = "كلمة السر غير صحيحة، حاول مرة أخرى.";
-    passwordInput.select();
-  }
-});
+مش مجرد مدرس بيشرح درس ويمشي، لكن حضرتك بتسيب أثر حلو في نفوسنا،
+وبتخلينا نحب المادة ونستنى حصتك.
+أسلوبك وذوقك وصبرك معانا بيخلونا نحترمك ونقدّرك أكتر كل يوم.
+
+شكرًا على تعبك ومجهودك معانا،
+وعلى كل مرة حاولت تفهمنا فيها،
+وعلى كل كلمة شجعتنا بيها.
+
+حضرتك مش بس مستر بنحضر عنده،
+حضرتك شخص بنحترمه وبنحبه
+وبنتمنى نكون سبب في فخرك بينا.`;
+
+function startTypewriter() {
+  let index = 0;
+  const speed = 28;
+  typedMessage.textContent = "";
+  const timer = window.setInterval(() => {
+    typedMessage.textContent += tributeText[index] || "";
+    index += 1;
+    if (index >= tributeText.length) {
+      window.clearInterval(timer);
+      typedMessage.classList.add("done");
+    }
+  }, speed);
+}
 
 nextButton.addEventListener("click", () => {
   finalScreen.showModal();
@@ -205,3 +215,4 @@ function createSnow() {
 }
 
 createSnow();
+window.setTimeout(startTypewriter, 350);
