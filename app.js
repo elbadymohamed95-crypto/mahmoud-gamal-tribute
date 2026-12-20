@@ -36,14 +36,53 @@ nextButton.addEventListener("click", () => {
   finalScreen.showModal();
 });
 
-document.querySelectorAll(".memory-shot").forEach(button => {
+const memoryPage = document.getElementById("memoryPage");
+const memoryPageImage = document.getElementById("memoryPageImage");
+const memoryPageNumber = document.getElementById("memoryPageNumber");
+const memoryPageTitle = document.getElementById("memoryPageTitle");
+const memoryPageCaption = document.getElementById("memoryPageCaption");
+
+const memoryDetails = [
+  {
+    title: "لحظة نتذكرها بفخر",
+    caption: "صورة تجمعنا مع الأستاذ محمود جمال في ذكرى جميلة من رحلة التعلم والتقدير."
+  },
+  {
+    title: "تقدير يستحق من القلب",
+    caption: "لحظة بسيطة، لكنها تحمل معنى كبيرًا ويومًا لن ننسيه."
+  },
+  {
+    title: "ذكريات تصنعها المحبة",
+    caption: "كل صورة فيها اهتمام، ودعم، وتشجيع كان له أثر حقيقي فينا."
+  },
+  {
+    title: "فخورون بأننا اتعلمنا منك",
+    caption: "ذكرى سنبقى نفتخر بها ونحكيها بكل امتنان واحترام."
+  }
+];
+
+function openMemory(index) {
+  const detail = memoryDetails[index];
+  const image = document.querySelectorAll(".memory-shot")[index].dataset.image;
+  memoryPageNumber.textContent = `ذكرى ${index + 1}`;
+  memoryPageTitle.textContent = detail.title;
+  memoryPageCaption.textContent = detail.caption;
+  memoryPageImage.src = image;
+  memoryPage.showModal();
+  history.replaceState(null, "", `#memory-${index + 1}`);
+}
+
+document.querySelectorAll(".memory-shot").forEach((button, index) => {
   button.addEventListener("click", () => {
-    lightboxImage.src = button.dataset.image;
-    lightbox.showModal();
+    openMemory(index);
   });
 });
 
 document.getElementById("closeLightbox").addEventListener("click", () => lightbox.close());
+document.getElementById("closeMemoryPage").addEventListener("click", () => {
+  memoryPage.close();
+  history.replaceState(null, "", "#memories");
+});
 document.getElementById("closeFinal").addEventListener("click", () => finalScreen.close());
 
 document.getElementById("continueButton").addEventListener("click", () => {

@@ -653,6 +653,80 @@ button { cursor: pointer; }
   font-size: 24px;
 }
 
+.memory-page {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(223,194,125,.16), transparent 18rem),
+    linear-gradient(145deg, #0b3c49 0%, #061825 100%);
+}
+
+.memory-page::backdrop { background: rgba(3,16,24,.95); }
+
+.memory-page-shell {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+}
+
+.close-memory-page {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  top: 18px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  color: white;
+  background: rgba(255,255,255,.08);
+  font-size: 23px;
+}
+
+.memory-page-shell h2 {
+  margin: 4px 0 14px;
+  color: #fff4ca;
+  font-family: "Playfair Display", "Cairo", serif;
+  font-size: clamp(25px, 7vw, 40px);
+}
+
+.memory-page-frame {
+  width: min(520px, 86vw);
+  height: min(58vh, 520px);
+  padding: 8px;
+  border: 1px solid rgba(223,194,125,.38);
+  border-radius: 18px;
+  background: rgba(255,250,240,.96);
+  box-shadow: 0 22px 55px rgba(0,0,0,.38);
+  transform: rotate(-1deg);
+}
+
+.memory-page-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+#memoryPageCaption {
+  max-width: 520px;
+  margin: 14px 0 0;
+  color: #d4e4e7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
 .final-screen {
   width: 100%;
   max-width: none;
