@@ -247,8 +247,8 @@ button { cursor: pointer; }
 }
 
 .tribute-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  justify-content: center;
   gap: 8px;
 }
 

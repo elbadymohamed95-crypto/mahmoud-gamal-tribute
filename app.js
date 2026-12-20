@@ -1,3 +1,10 @@
+const PASSWORD = "2027";
+const lockForm = document.getElementById("lockForm");
+const lockScreen = document.getElementById("lockScreen");
+const memoryScreen = document.getElementById("memoryScreen");
+const lockError = document.getElementById("lockError");
+const passwordInput = document.getElementById("password");
+const tributeSong = document.getElementById("tributeSong");
 const nextButton = document.getElementById("nextButton");
 const soundButton = document.getElementById("soundButton");
 const soundLabel = document.getElementById("soundLabel");
@@ -7,10 +14,6 @@ const finalScreen = document.getElementById("finalScreen");
 const studentPhoto = document.getElementById("studentPhoto");
 const tributeScreen = document.getElementById("tributeScreen");
 const scene = document.getElementById("scene");
-const voiceButton = document.getElementById("voiceButton");
-const voiceLabel = document.getElementById("voiceLabel");
-let audioContext = null;
-let ambientNodes = null;
 
 const typedMessage = document.getElementById("typedMessage");
 const tributeText =
@@ -96,56 +99,8 @@ document.getElementById("closeMemoryPage").addEventListener("click", () => {
 document.getElementById("closeFinal").addEventListener("click", () => finalScreen.close());
 
 document.getElementById("continueButton").addEventListener("click", () => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-  voiceButton.classList.remove("speaking");
-  voiceLabel.textContent = "تشغيل الرسالة بالصوت";
   tributeScreen.hidden = true;
   scene.hidden = false;
-});
-
-voiceButton.addEventListener("click", () => {
-  if (!("speechSynthesis" in window)) {
-    voiceLabel.textContent = "الصوت غير متاح في المتصفح";
-    return;
-  }
-
-  if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-    voiceButton.classList.remove("speaking");
-    voiceLabel.textContent = "تشغيل الرسالة بالصوت";
-    return;
-  }
-
-  const messageText = [
-    "بجد يا مستر.",
-    "حضرتك من الناس اللي الواحد بيكون فخور إنه اتعلم على إيديها.",
-    "مش مجرد مدرس بيشرح درس ويمشي، لكن حضرتك بتسيب أثر حلو في نفوسنا، وبتخلينا نحب المادة ونستنى حصتك.",
-    "أسلوبك وذوقك وصبرك معانا بيخلونا نحترمك ونقدّرك أكتر كل يوم.",
-    "شكرًا على تعبك ومجهودك معانا، وعلى كل مرة حاولت تفهمنا فيها، وعلى كل كلمة شجعتنا بيها.",
-    "ربنا يبارك في حضرتك ويديك الصحة وراحة البال، ويفضل دايمًا ليك مكانة مميزة في قلوبنا.",
-    "حضرتك مش بس مستر بنحضر عنده، حضرتك شخص بنحترمه وبنحبه وبنتمنى نكون سبب في فخرك بينا.",
-  ].join(" ");
-
-  const utterance = new SpeechSynthesisUtterance(messageText);
-  utterance.lang = "ar-EG";
-  utterance.rate = 0.88;
-  utterance.pitch = 1;
-
-  const arabicVoice = window.speechSynthesis
-    .getVoices()
-    .find(voice => voice.lang && voice.lang.toLowerCase().startsWith("ar"));
-  if (arabicVoice) utterance.voice = arabicVoice;
-
-  utterance.onend = () => {
-    voiceButton.classList.remove("speaking");
-    voiceLabel.textContent = "تشغيل الرسالة بالصوت";
-  };
-
-  voiceButton.classList.add("speaking");
-  voiceLabel.textContent = "جاري قراءة الرسالة...";
-  window.speechSynthesis.speak(utterance);
 });
 
 fetch("assets/student.jpg")
@@ -158,45 +113,31 @@ fetch("assets/student.jpg")
   })
   .catch(() => {});
 
-soundButton.addEventListener("click", () => {
-  if (ambientNodes) {
-    stopAmbient();
+lockForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (passwordInput.value === PASSWORD) {
+    lockError.textContent = "";
+    lockScreen.classList.remove("active");
+    memoryScreen.classList.add("active");
+    tributeSong.play().catch(() => {});
+    window.setTimeout(startTypewriter, 350);
   } else {
-    startAmbient();
+    lockError.textContent = "كلمة السر غير صحيحة، حاول مرة أخرى.";
+    passwordInput.select();
   }
 });
 
-function startAmbient() {
-  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-  const master = audioContext.createGain();
-  master.gain.value = 0.035;
-  master.connect(audioContext.destination);
-
-  const notes = [220, 277.18, 329.63];
-  const oscillators = notes.map((frequency, index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = index === 0 ? "sine" : "triangle";
-    oscillator.frequency.value = frequency;
-    gain.gain.value = index === 0 ? 0.28 : 0.12;
-    oscillator.connect(gain);
-    gain.connect(master);
-    oscillator.start();
-    return oscillator;
-  });
-
-  ambientNodes = { oscillators, master };
-  soundButton.classList.add("playing");
-  soundLabel.textContent = "تشغيل";
-}
-
-function stopAmbient() {
-  ambientNodes.oscillators.forEach(oscillator => oscillator.stop());
-  ambientNodes.master.disconnect();
-  ambientNodes = null;
-  soundButton.classList.remove("playing");
-  soundLabel.textContent = "الموسيقى";
-}
+soundButton.addEventListener("click", () => {
+  if (tributeSong.paused) {
+    tributeSong.play();
+    soundButton.classList.add("playing");
+    soundLabel.textContent = "تشغيل";
+  } else {
+    tributeSong.pause();
+    soundButton.classList.remove("playing");
+    soundLabel.textContent = "الموسيقى";
+  }
+});
 
 function createSnow() {
   const snow = document.getElementById("snow");
@@ -215,4 +156,3 @@ function createSnow() {
 }
 
 createSnow();
-window.setTimeout(startTypewriter, 350);

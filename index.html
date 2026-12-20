@@ -13,7 +13,24 @@
   <body>
     <div class="snow" id="snow" aria-hidden="true"></div>
 
-    <main class="screen memory-screen active" id="memoryScreen">
+    <main class="screen lock-screen active" id="lockScreen">
+      <section class="lock-card">
+        <div class="lock-icon" aria-hidden="true">♥</div>
+        <p class="eyebrow">ذكرياتنا الخاصة</p>
+        <h1>أهلاً بك في عالمنا</h1>
+        <p class="lock-copy">أدخل كلمة السر لبدء الرحلة.</p>
+        <form id="lockForm">
+          <label for="password">كلمة السر</label>
+          <div class="password-row">
+            <input id="password" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••" required />
+            <button type="submit" aria-label="فتح الموقع">دخول</button>
+          </div>
+          <p class="error" id="lockError" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <main class="screen memory-screen" id="memoryScreen">
       <header class="topbar">
         <div class="brand">
           <span class="brand-heart">♥</span>
@@ -32,10 +49,6 @@
           <h2>بجد يا مستر</h2>
           <div class="typed-message" id="typedMessage" aria-live="polite"></div>
           <div class="tribute-actions">
-            <button class="voice-button" id="voiceButton" type="button">
-              <span aria-hidden="true">▶</span>
-              <b id="voiceLabel">تشغيل الرسالة بالصوت</b>
-            </button>
             <button class="continue-button" id="continueButton" type="button">
               مشاهدة الذكريات
               <b>←</b>
@@ -75,6 +88,8 @@
         </button>
       </section>
     </main>
+
+    <audio id="tributeSong" src="assets/tribute-song.mp3" loop preload="auto"></audio>
 
     <dialog class="lightbox" id="lightbox">
       <button class="close-lightbox" id="closeLightbox" type="button" aria-label="إغلاق">×</button>
